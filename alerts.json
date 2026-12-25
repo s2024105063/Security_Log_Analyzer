@@ -1,0 +1,52 @@
+[
+    {
+        "alert_id": "bb85156d",
+        "timestamp": "2026-12-25T09:04:00",
+        "rule_id": "R1",
+        "rule_name": "Repeated Failed Logins",
+        "severity": "High",
+        "affected_entity": "admin from 192.0.2.10",
+        "evidence": "5 failed logins within 5 minutes",
+        "reason": "Possible password guessing or brute-force activity."
+    },
+    {
+        "alert_id": "12fe38db",
+        "timestamp": "2026-12-25T09:05:00",
+        "rule_id": "R2",
+        "rule_name": "Successful Login After Failures",
+        "severity": "Critical",
+        "affected_entity": "admin from 192.0.2.10",
+        "evidence": "5 failed logins followed by success",
+        "reason": "A successful login occurred after repeated failures."
+    },
+    {
+        "alert_id": "95e58706",
+        "timestamp": "2026-12-25T09:15:00",
+        "rule_id": "R3",
+        "rule_name": "Privileged Account Activity",
+        "severity": "High",
+        "affected_entity": "admin",
+        "evidence": "User added to administrators",
+        "reason": "A privileged account or permission change was detected."
+    },
+    {
+        "alert_id": "cfab6eb9",
+        "timestamp": "2026-12-25T09:20:00",
+        "rule_id": "R3",
+        "rule_name": "Privileged Account Activity",
+        "severity": "High",
+        "affected_entity": "root",
+        "evidence": "New account created",
+        "reason": "A privileged account or permission change was detected."
+    },
+    {
+        "alert_id": "40bf7db0",
+        "timestamp": "2026-12-25T09:30:20",
+        "rule_id": "R4",
+        "rule_name": "Unusual Activity Volume",
+        "severity": "Medium",
+        "affected_entity": "203.0.113.10",
+        "evidence": "5 events within 60 seconds",
+        "reason": "High event volume from a single source IP was detected."
+    }
+]

@@ -1,0 +1,21 @@
+timestamp,source,event_type,username,source_ip,message
+2026-12-25T09:00:00,Windows,failed_login,admin,192.0.2.10,Invalid password
+2026-12-25T09:01:00,Windows,failed_login,admin,192.0.2.10,Invalid password
+2026-12-25T09:02:00,Windows,failed_login,admin,192.0.2.10,Invalid password
+2026-12-25T09:03:00,Windows,failed_login,admin,192.0.2.10,Invalid password
+2026-12-25T09:04:00,Windows,failed_login,admin,192.0.2.10,Invalid password
+2026-12-25T09:05:00,Windows,successful_login,admin,192.0.2.10,Login successful
+2026-12-25T09:10:00,Linux,successful_login,user1,198.51.100.5,User logged in
+2026-12-25T09:12:00,Linux,failed_login,user2,198.51.100.8,Invalid password
+2026-12-25T09:13:00,Linux,successful_login,user2,198.51.100.8,Login successful
+2026-12-25T09:15:00,Windows,privilege_change,admin,192.0.2.20,User added to administrators
+2026-12-25T09:20:00,Linux,account_created,root,192.0.2.30,New account created
+2026-12-25T09:30:00,Firewall,access_denied,user3,203.0.113.10,Access blocked
+2026-12-25T09:30:05,Firewall,access_denied,user3,203.0.113.10,Access blocked
+2026-12-25T09:30:10,Firewall,access_denied,user3,203.0.113.10,Access blocked
+2026-12-25T09:30:15,Firewall,access_denied,user3,203.0.113.10,Access blocked
+2026-12-25T09:30:20,Firewall,access_denied,user3,203.0.113.10,Access blocked
+2026-12-25T10:00:00,Windows,successful_login,user4,198.51.100.15,Normal login
+2026-12-25T10:01:00,Windows,successful_login,user5,198.51.100.16,Normal login
+2026-12-25T10:02:00,Windows,failed_login,user6,198.51.100.17,Invalid password
+2026-12-25T10:03:00,Windows,successful_login,user6,198.51.100.17,Login successful
