@@ -1,177 +1,111 @@
 # Security Log Analyzer and Automated Alert System
 
-A Python-based educational prototype that reads structured CSV security
-events, applies four transparent detection rules, displays alerts in a
-Streamlit dashboard, stores alert records in SQLite, and supports
-CSV/JSON exports.
+An educational Python application for analyzing structured security logs, detecting suspicious activity, displaying alerts in a Streamlit dashboard, storing alert history in SQLite, and exporting results to CSV and JSON.
 
-## Group
+## Project team
 
--   Reham Khalid --- S2024105063
--   Fatima Imtiaz --- S2024105066
--   Mubashra Javed --- S2024105059
+| Name | Student ID |
+|---|---|
+| Reham Khalid | S2024105063 |
+| Fatima Imtiaz | S2024105066 |
+| Mubashra Javed | S2024105059 |
 
-**Course:** Cyber Security\
+**Course:** Cyber Security  
 **Instructor:** Zeeshan Akram
 
 ## Features
 
--   CSV log ingestion using a predefined schema.
--   Timestamp parsing and basic field normalization.
--   Detection of repeated failed logins.
--   Detection of successful login after repeated failures.
--   Detection of privileged-account activity.
--   Detection of unusually high event volume from a source IP.
--   Alert severity, evidence, and explanatory reason.
--   SQLite persistence.
--   Streamlit dashboard with metrics, tables, and charts.
--   CSV and JSON alert exports.
+- Read security events from a structured CSV dataset.
+- Parse timestamps and validate log records.
+- Detect repeated failed logins (R1).
+- Detect successful logins after repeated failures (R2).
+- Detect privileged-account activity (R3).
+- Detect unusually high event volume from one source IP (R4).
+- Display alert severity, affected entity, evidence, and explanation.
+- Present dashboard metrics and analytics charts.
+- Store alert records in a local SQLite database.
+- Export alerts as CSV and JSON.
 
 ## Project structure
 
-``` text
+```text
 Security_Log_Analyzer/
 ├── data/
 │   └── security_logs.csv
-├── log_analyzer.py
 ├── app.py
 ├── database.py
-└── requirements.txt
+├── log_analyzer.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-The application may also generate local output files such as
-`alerts.csv`, `alerts.json`, `malformed_records.json`, and the SQLite
-database file.
+Generated exports and the SQLite database are created locally when the application runs. They are excluded from version control.
 
-## Requirements
+## Requirements and installation
 
--   Python 3
--   pandas
--   Streamlit
+- Python 3
+- pandas
+- Streamlit
 
-Install the dependencies from the project directory:
+Open a terminal in the project directory and install dependencies:
 
-``` powershell
-py -m pip install pandas streamlit
-```
-
-If a valid `requirements.txt` is maintained, install with:
-
-``` powershell
+```powershell
 py -m pip install -r requirements.txt
 ```
 
 ## Run the application
 
-Open a terminal in the `Security_Log_Analyzer` project folder and run:
-
-``` powershell
+```powershell
 py -m streamlit run app.py
 ```
 
-Streamlit will display a local URL, normally:
+Open the local URL printed by Streamlit (normally `http://localhost:8501`) in your browser. Keep the terminal running while using the application, then select **Run Security Analysis**.
 
-``` text
-http://localhost:8501
-```
+## Input dataset
 
-Open that address in a browser. Keep the terminal running while using
-the dashboard, then select **Run Security Analysis**.
+The supplied sample file is `data/security_logs.csv`. It uses this column schema:
 
-## Input CSV schema
-
-The supplied dataset uses these required column headings:
-
-``` csv
+```csv
 timestamp,source,event_type,username,source_ip,message
 ```
 
-Use synthetic logs or logs that you are authorized to analyze. Keep the
-column names consistent with the parser.
+Use synthetic data or logs that you are authorized to analyze. Keep the column names consistent with the application's parser.
 
 ## Detection rules
 
-  -----------------------------------------------------------------------
-  Rule                    Purpose                 Demonstration severity
-  ----------------------- ----------------------- -----------------------
-  R1 --- Repeated Failed  Identifies repeated     High
-  Logins                  failed authentication   
-                          attempts for an account 
-                          and source IP within a  
-                          configured time window. 
+| Rule | Description | Demonstration severity |
+|---|---|---|
+| R1 — Repeated Failed Logins | Identifies repeated failed authentication attempts for an account and source IP within a configured time window. | High |
+| R2 — Successful Login After Failures | Identifies a successful login after repeated failures for the same account and source IP. | Critical |
+| R3 — Privileged Account Activity | Flags selected account or privilege-related event types. | High |
+| R4 — Unusual Activity Volume | Flags a high number of events from one source IP within a short interval. | Medium |
 
-  R2 --- Successful Login Identifies a successful Critical
-  After Failures          login after repeated    
-                          failures for the same   
-                          account and source IP.  
-
-  R3 --- Privileged       Flags selected account  High
-  Account Activity        or privilege-related    
-                          event types.            
-
-  R4 --- Unusual Activity Flags a high number of  Medium
-  Volume                  events from one source  
-                          IP within a short       
-                          interval.               
-  -----------------------------------------------------------------------
-
-The rules and thresholds are simple demonstration heuristics. An alert
-is an indicator for review, not proof of malicious activity.
+These rules are transparent demonstration heuristics. An alert is an indicator for investigation, not proof of malicious activity.
 
 ## Demonstration results
 
-The supplied synthetic dataset was shown in the dashboard with:
+In the demonstrated run, the dashboard displayed:
 
--   20 total events
--   5 alerts in the displayed analysis run
--   0 malformed records
--   4 High/Critical alerts
+- **20** total events
+- **5** generated alerts
+- **0** malformed records
+- **4** High/Critical alerts
 
-The five displayed alerts comprised one R1 alert, one R2 alert, two R3
-alerts, and one R4 alert.
+The five alerts comprised one R1 alert, one R2 alert, two R3 alerts, and one R4 alert. The dashboard's severity chart showed one Critical, three High, and one Medium alert.
 
-**Database note:** the database screenshot showed 20 stored alert rows
-because repeated analysis runs append records. This cumulative database
-count is not the same as the five alerts generated in the displayed run.
-
-## Output and evidence
-
-The dashboard provides alert tables, severity and rule-distribution
-charts, event records, database records, and export controls. Depending
-on the application configuration, generated files include:
-
--   `alerts.csv`
--   `alerts.json`
--   `malformed_records.json`
--   SQLite database file
+The SQLite database retains records from repeated analysis runs. Therefore, its cumulative row count can be higher than the number of alerts generated by a single run.
 
 ## Limitations
 
--   The current prototype uses a predefined CSV schema and local input
-    path.
--   Detection thresholds are basic and may need tuning for other
-    environments.
--   The dataset is small and synthetic.
--   Privileged events are flagged by type; the tool does not verify
-    whether the action was authorized.
--   The volume rule can flag legitimate high-volume activity.
--   Repeated runs can append duplicate alert records to SQLite.
--   Precision, recall, F1-score, false-positive rate, and large-scale
-    performance were not measured because a labelled benchmark dataset
-    and performance test were not provided.
--   The tool is an educational prototype, not a production SIEM or
-    automated response platform.
+- The prototype uses a predefined CSV schema and a local sample dataset.
+- Detection thresholds are basic and may need tuning for other environments.
+- The supplied dataset is small and synthetic.
+- Privileged events are flagged by event type; the application does not determine whether the action was authorized.
+- High-volume legitimate activity may trigger the volume rule.
+- Precision, recall, F1-score, false-positive rate, and large-scale performance have not been measured against a labelled benchmark dataset.
+- This is an educational prototype, not a production SIEM or automated incident-response platform.
 
 ## Responsible use
 
-Use only synthetic data or logs for which you have explicit
-authorization. Real security logs may contain personal or sensitive
-information. Protect the files, restrict access, and follow applicable
-organizational policies and laws.
-
-## Team and academic details
-
-**Course:** Cyber Security\
-**Instructor:** Zeeshan Akram\
-**Group:** Reham Khalid (S2024105063), Fatima Imtiaz (S2024105066),
-Mubashra Javed (S2024105059)
+Analyze only synthetic data or logs for which you have explicit authorization. Security logs may contain personal or sensitive information; protect them, restrict access, and follow applicable organizational policies and laws.
