@@ -1,0 +1,19 @@
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Local database and generated analysis outputs
+*.db
+*.sqlite
+*.sqlite3
+alerts.csv
+alerts.json
+malformed_records.json
+
+# Local environment and editor files
+.env
+.vscode/
+.DS_Store
