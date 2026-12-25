@@ -1,6 +1,0 @@
-alert_id,timestamp,rule_id,rule_name,severity,affected_entity,evidence,reason
-bb85156d,2026-12-25T09:04:00,R1,Repeated Failed Logins,High,admin from 192.0.2.10,5 failed logins within 5 minutes,Possible password guessing or brute-force activity.
-12fe38db,2026-12-25T09:05:00,R2,Successful Login After Failures,Critical,admin from 192.0.2.10,5 failed logins followed by success,A successful login occurred after repeated failures.
-95e58706,2026-12-25T09:15:00,R3,Privileged Account Activity,High,admin,User added to administrators,A privileged account or permission change was detected.
-cfab6eb9,2026-12-25T09:20:00,R3,Privileged Account Activity,High,root,New account created,A privileged account or permission change was detected.
-40bf7db0,2026-12-25T09:30:20,R4,Unusual Activity Volume,Medium,203.0.113.10,5 events within 60 seconds,High event volume from a single source IP was detected.
